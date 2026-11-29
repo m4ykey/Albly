@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.2"
+agp = "9.5.3"
 kotlin = "2.4.21"
 core-ktx = "1.19.1"
 junit = "4.13.2"
@@ -10,7 +10,7 @@ activity-compose = "1.13.0"
 compose-bom = "2026.11.01"
 serialization = "2.4.21"
 paging = "3.5.3"
-room = "2.8.5"
+room3 = "3.0.3"
 coroutines = "1.11.0"
 ksp = "2.3.12"
 datastore = "1.3.0"
@@ -22,7 +22,7 @@ material3 = "1.5.0"
 landscapist = "2.13.2"
 kotlinx-datetime = "0.8.0"
 koin = "4.2.2"
-ktor = "3.6.1"
+ktor = "3.6.2"
 serialization-json = "1.13.0"
 mockk = "1.14.12"
 coroutines-test = "1.11.0"
@@ -45,6 +45,7 @@ benchmark = "1.5.0"
 uiautomator = "2.4.1"
 profileinstaller = "1.4.1"
 test-runner = "1.7.0"
+hot-swan = "2.3.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "core-ktx" }
@@ -62,7 +63,6 @@ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-paging-common = { group = "androidx.paging", name = "paging-common", version.ref = "paging" }
-androidx-paging-room = { group = "androidx.room", name = "room-paging", version.ref = "room" }
 androidx-paging-runtime = { group = "androidx.paging", name = "paging-runtime-ktx", version.ref = "paging" }
 androidx-paging-compose = { group = "androidx.paging", name = "paging-compose", version.ref = "paging" }
 androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle-runtime-ktx" }
@@ -80,6 +80,9 @@ androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro
 androidx-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
 androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstaller" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "test-runner" }
+androidx-room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
+androidx-room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
+androidx-room3-paging = { module = "androidx.room3:room3-paging", version.ref = "room3" }
 
 lottie = { module = "com.airbnb.android:lottie-compose", version.ref= "lottie" }
 
@@ -91,10 +94,6 @@ kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinx-datetime" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines-test" }
-
-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics", version.ref = "firebase-analytics" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics", version.ref = "firebase-crashlytics" }
@@ -141,10 +140,11 @@ about-libraries = { id = "com.mikepenz.aboutlibraries.plugin.android", version.r
 stability-analyzer = { id = "com.github.skydoves.compose.stability.analyzer", version.ref = "stability-analyzer" }
 android-test = { id = "com.android.test", version.ref = "agp" }
 androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "benchmark" }
+hotswan-compiler = { id = "com.github.skydoves.compose.hotswan.compiler", version.ref = "hot-swan" }
+room3 = { id = "androidx.room3", version.ref = "room3" }
 
 [bundles]
 paging = ["androidx-paging-common", "androidx-paging-runtime", "androidx-paging-compose"]
 ktor = ["ktor-android", "ktor-cio", "ktor-content-negotiation", "ktor-serialization-kotlinx-json", "ktor-core", "ktor-logging"]
 koin = ["koin-android", "koin-jetpack-compose", "koin-core"]
-room = ["room-ktx", "room-runtime"]
 aboutlibraries = ["aboutlibraries-core", "aboutlibraries-compose-core", "aboutlibraries-compose-m3"]

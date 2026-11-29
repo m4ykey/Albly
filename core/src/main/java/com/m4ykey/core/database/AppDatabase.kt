@@ -1,8 +1,8 @@
 package com.m4ykey.core.database
 
-import androidx.room.Database
-import androidx.room.RoomDatabase
-import androidx.room.TypeConverters
+import androidx.room3.ColumnTypeConverters
+import androidx.room3.Database
+import androidx.room3.RoomDatabase
 import com.m4ykey.core.database.converter.AlbumConverters
 import com.m4ykey.core.database.converter.ArtistConverters
 import com.m4ykey.core.database.dao.AlbumDao
@@ -41,7 +41,7 @@ import com.m4ykey.core.database.model.search.SearchItem
     ],
     version = 10
 )
-@TypeConverters(AlbumConverters::class, ArtistConverters::class)
+@ColumnTypeConverters(AlbumConverters::class, ArtistConverters::class)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun albumDao() : AlbumDao

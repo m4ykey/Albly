@@ -1,6 +1,6 @@
 package com.m4ykey.core.database.model.artist
 
-import androidx.room.Entity
+import androidx.room3.Entity
 
 @Entity(
     tableName = "artist_release_entity",

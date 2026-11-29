@@ -206,8 +206,8 @@ private fun VideoPlayer(
                 lifecycleOwner.lifecycle.addObserver(this)
 
                 addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
-                    override fun onReady(youtubePlayer: YouTubePlayer) {
-                        readyPlayer = youtubePlayer
+                    override fun onReady(youTubePlayer: YouTubePlayer) {
+                        readyPlayer = youTubePlayer
                     }
                 })
             }

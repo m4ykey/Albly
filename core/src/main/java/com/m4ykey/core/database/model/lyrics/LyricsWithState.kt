@@ -1,13 +1,13 @@
 package com.m4ykey.core.database.model.lyrics
 
-import androidx.room.Embedded
-import androidx.room.Relation
+import androidx.room3.Embedded
+import androidx.room3.Relation
 
 data class LyricsWithState(
     @Embedded val lyricsEntity: LyricsEntity,
     @Relation(
-        parentColumn = "remote_id",
-        entityColumn = "remote_id"
+        parentColumns = ["remote_id"],
+        entityColumns = ["remote_id"]
     )
     val isLyricsSaved: IsLyricsSaved?
 )

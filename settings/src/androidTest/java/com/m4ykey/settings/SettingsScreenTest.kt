@@ -37,11 +37,15 @@ class SettingsScreenTest {
         every { onAction(any()) } just Runs
     }
 
-    private fun setContent(onBack : () -> Unit = {}) {
+    private fun setContent(
+        onBack : () -> Unit = {},
+        onLibrariesClick : () -> Unit = {}
+    ) {
         composeTestRule.setContent {
             SettingsScreen(
                 onBack = onBack,
-                viewModel = viewModel
+                viewModel = viewModel,
+                onLibrariesClick = onLibrariesClick
             )
         }
     }

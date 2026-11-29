@@ -1,7 +1,7 @@
 package com.m4ykey.core.database.model.lyrics
 
-import androidx.room.ColumnInfo
-import androidx.room.Entity
+import androidx.room3.ColumnInfo
+import androidx.room3.Entity
 
 @Entity(
     tableName = "is_lyrics_saved_table",

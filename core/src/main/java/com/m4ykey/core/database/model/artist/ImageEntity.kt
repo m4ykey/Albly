@@ -1,6 +1,6 @@
 package com.m4ykey.core.database.model.artist
 
-import androidx.room.ColumnInfo
+import androidx.room3.ColumnInfo
 import kotlinx.serialization.Serializable
 
 @Serializable
