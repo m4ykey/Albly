@@ -1,6 +1,6 @@
 package com.m4ykey.core.database
 
-import androidx.room.Room
+import androidx.room3.Room
 import com.m4ykey.core.database.migration.MIGRATION_1_2
 import com.m4ykey.core.database.migration.MIGRATION_2_3
 import com.m4ykey.core.database.migration.MIGRATION_3_4

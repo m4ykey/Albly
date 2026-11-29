@@ -1,17 +1,17 @@
 package com.m4ykey.core.database.migration
 
-import androidx.room.migration.Migration
+import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
 val MIGRATION_1_2 = object : Migration(1, 2) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE album_table ADD COLUMN uri TEXT NOT NULL DEFAULT ''")
     }
 }
 
 val MIGRATION_2_3 = object : Migration(2, 3) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("""
             CREATE TABLE IF NOT EXISTS lyrics_table (
                 id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -37,7 +37,7 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
 }
 
 val MIGRATION_3_4 = object : Migration(3, 4) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("""
             CREATE TABLE IF NOT EXISTS lyrics_table_new (
                 id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -75,13 +75,13 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
 }
 
 val MIGRATION_4_5 = object : Migration(4, 5) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE lyrics_table ADD COLUMN image TEXT NOT NULL DEFAULT ''")
     }
 }
 
 val MIGRATION_5_6 = object : Migration(5, 6) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("DROP TABLE IF EXISTS is_lyrics_saved_table")
         connection.execSQL("""
             CREATE TABLE IF NOT EXISTS is_lyrics_saved_table (
@@ -120,7 +120,7 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
 }
 
 val MIGRATION_6_7 = object : Migration(6, 7) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("""
             CREATE TABLE IF NOT EXISTS search_item_table (
                 id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -133,7 +133,7 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
 }
 
 val MIGRATION_7_8 = object : Migration(7, 8) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("""
             CREATE TABLE IF NOT EXISTS new_release_table (
                 masterId INTEGER NOT NULL,
@@ -160,7 +160,7 @@ val MIGRATION_7_8 = object : Migration(7, 8) {
 }
 
 val MIGRATION_8_9 = object : Migration(8, 9) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("""
             CREATE TABLE IF NOT EXISTS artist_release_entity (
                 artistId INTEGER NOT NULL,
@@ -188,7 +188,7 @@ val MIGRATION_8_9 = object : Migration(8, 9) {
 }
 
 val MIGRATION_9_10 = object : Migration(9, 10) {
-    override fun migrate(connection: SQLiteConnection) {
+    override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("""
             CREATE TABLE IF NOT EXISTS is_artist_saved_table (
                 id INTEGER NOT NULL,

@@ -1,13 +1,13 @@
 package com.m4ykey.core.database.model.artist
 
-import androidx.room.Embedded
-import androidx.room.Relation
+import androidx.room3.Embedded
+import androidx.room3.Relation
 
 data class ArtistWithStates(
     @Embedded val artistEntity: ArtistEntity,
     @Relation(
-        parentColumn = "id",
-        entityColumn = "id"
+        parentColumns = ["id"],
+        entityColumns = ["id"]
     )
     val isArtistSaved: IsArtistSaved?
 )

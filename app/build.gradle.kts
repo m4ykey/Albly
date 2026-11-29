@@ -14,6 +14,7 @@ plugins {
     alias(libs.plugins.stability.analyzer)
     alias(libs.plugins.about.libraries)
     alias(libs.plugins.androidx.baselineprofile)
+    //alias(libs.plugins.hotswan.compiler)
 }
 
 val versionProperties = Properties().apply {

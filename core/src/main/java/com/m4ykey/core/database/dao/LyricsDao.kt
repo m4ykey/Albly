@@ -1,10 +1,10 @@
 package com.m4ykey.core.database.dao
 
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy.Companion.REPLACE
-import androidx.room.Query
-import androidx.room.Transaction
+import androidx.room3.Dao
+import androidx.room3.Insert
+import androidx.room3.OnConflictStrategy.Companion.REPLACE
+import androidx.room3.Query
+import androidx.room3.Transaction
 import com.m4ykey.core.database.model.lyrics.IsLyricsSaved
 import com.m4ykey.core.database.model.lyrics.LyricsEntity
 import com.m4ykey.core.database.model.lyrics.LyricsWithState
